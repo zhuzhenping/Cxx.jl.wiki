@@ -234,7 +234,10 @@ julia> const path_to_lib = pwd()
 julia> addHeaderDir(path_to_lib, kind=C_System)
 julia> Libdl.dlopen(path_to_lib * "/libArrayMaker.so", Libdl.RTLD_GLOBAL)
 Ptr{Void} @0x000000000728e6d0
+
 julia> cxxinclude("ArrayMaker.h")
+ERROR: Could not include file ArrayMaker.h
+julia> cxxinclude(path_to_lib * "/"ArrayMaker.h")
 
 # Creating class object
 julia> maker = @cxxnew ArrayMaker(5, 2.0)
