@@ -248,6 +248,8 @@ julia> arr = @cxx maker->fillArr()
 Filling the array
 
 julia> pointer_to_array(arr, 5)
+ERROR: UndefVarError: pointer_to_array not defined
+
 5-element Array{Float32,1}:
   2.0
   4.0
